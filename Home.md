@@ -8,7 +8,7 @@ The goal of this wiki is to provide a starting point for ROS1 users to start upd
 
 There are three main sections in this guide as well as some supplementary material and in the future a step by step tutorial to deliberately migrate a ROS1 package to ROS2. The three sections are as follows:
 
-### -[Code Formating](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/Code-Formatting) and Migration
+### -[Code Formatting](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/Code-Formatting) and Migration
 
 ROS2 has a specific Object Oriented manner of organizing nodes, topics and communication so examples how to transition specific lines of code from one version to the other, as well as information on how to organize code in the file system is included here.
 
