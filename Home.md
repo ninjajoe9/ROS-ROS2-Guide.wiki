@@ -8,15 +8,15 @@ The goal of this wiki is to provide a starting point for ROS1 users to start upd
 
 There are three main sections in this guide as well as some supplementary material and in the future a step by step tutorial to deliberately migrate a ROS1 package to ROS2. The three sections are as follows:
 
-### [ROS CLI](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS-CLI)
+### -[ROS CLI](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS-CLI)
 
 Manipulating ROS in the command line is significantly different and, while the names of things remain similar, the syntax and arguments have changed. ROS2 also includes functionalities that didn't previously exist in ROS1 so these additions will be covered. 
  
-### [Code Format and Migration](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/Code-Formatting) 
+### -[Code Format and Migration](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/Code-Formatting) 
 
 ROS2 has a specific Object Oriented manner of organizing nodes, topics and communication so examples how to transition specific lines of code from one version to the other, as well as information on how to organize code in the file system is included here. 
 
-### Additional [ROS2 Features](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS2-Features) and their implementation
+### -Additional [ROS2 Features](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS2-Features) and their implementation
 
 ROS2 offers many built in features that were not implemented with the base ROS1 installation so some of these new features and information on how to use them will be included here.  
 
