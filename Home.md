@@ -21,3 +21,5 @@ Manipulating ROS in the command line is significantly different and, while the n
 ROS2 offers many built in features that were not implemented with the base ROS1 installation so some of these new features and information on how to use them will be included here.  
 
 ## Notes and ROS Wiki
+
+This guide assumes familiarity with ROS1. Additionally, ROS2 relies heavily on OOP concepts and assumes the reader has familiarity with this paradigm of programing. If you have worked in Python3 or C++ (the two most used ROS programing languages) it is likely you are already familiar, however the structure of some of ROS2 code can be difficult without it. Additionally I aim to avoid reproducing anything the currently exists on the ROS.org wiki, but it's quite large and I certainly have not read all of it. Where applicable I will link ROS.org resources and will only replicate when I feel it detracts from the flow of the wiki to ask you to go to another link. If major redundancies are found, by all means notify me and I will endeavor to rectify the duplication. 
