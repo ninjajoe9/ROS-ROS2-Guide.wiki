@@ -14,11 +14,11 @@ ROS2 has a specific Object Oriented manner of organizing nodes, topics and commu
 
 ### -[ROS CLI](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS-CLI)
 
-Manipulating ROS in the command line is significantly different and, while the names of things remain similar, the syntax and arguments have changed. ROS2 also includes functionalities that didn't previously exist in ROS1 so these additions will be covered. 
+Manipulating ROS in the command line is significantly different in ROS2 and, while the names of things remain similar, the syntax and many of the arguments have changed. ROS2 CLI also includes functionalities that didn't previously exist in ROS1 so these additions will be covered. 
 
 ### -Additional [ROS2 Features](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS2-Features) and their implementation
 
-ROS2 offers many built in features that were not implemented with the base ROS1 installation so some of these new features and information on how to use them will be included here.  
+ROS2 offers many built in features and capabilities that were not implemented with the base ROS1 installation so some of these new features and information on how to use them will be included here.  
 
 ## Notes and ROS Wiki
 
