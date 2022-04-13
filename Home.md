@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The goal of this wiki is to provide a starting point for ROS1 users to start updating packages to ROS2 and provide some useful information to aid in the transition. In May 2023 ROS1 Melodic reaches its end of life and with it future support for python2 in ROS projects. In May 2025, ROS1 Noetic reaches its end of life ending ROS1 support. For ROS users who wish to continue to develop their projects in conjunction with the ROS community, migrating to ROS2 is inevitable. This guide hopes to ease that transition before that time. 
+The goal of this wiki is to provide a starting point for ROS1 users to start updating packages to ROS2 and provide some useful information to aid in the transition. In May 2023 ROS1 [Melodic](http://wiki.ros.org/melodic) reaches its end of life and with it future support for python2 in ROS projects. In May 2025, ROS1 [Noetic](http://wiki.ros.org/noetic) reaches its end of life ending ROS1 support. For ROS users who wish to continue to develop their projects in conjunction with the ROS community, migrating to ROS2 is inevitable. This guide hopes to ease that transition before that time. 
 
 ## Organization 
 
