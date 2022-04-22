@@ -21,7 +21,7 @@ Some example code manipulating the turtlesim package in an identical manner in b
 
 First the code:
 
-__ROS 1__
+__ROS1__
 
 
 ```python
@@ -45,7 +45,7 @@ if __name__ == "__main__":
         rate.sleep()
   ```
 
-__ROS 2__
+__ROS2__
 
 ```python
 #!/usr/bin/env python3
@@ -79,26 +79,29 @@ These two nodes do the exact same thing!...sort of. The key difference you can s
 
 Let's look at some specific lines.
 
-#### rospy vs. rclpy 
+#### rospy vs. rclpy
 
 __ROS1__
 
-`import rospy`
-
+```python
+import rospy
+```
 __ROS2__
 
-`import rclpy`|
-
+```python
+import rclpy
+```
 Since ROS2 aims to be language agnostic, all of ROS runs off of the 'ROS client libraries' (or 'rcl', written in C) where core functions are first implemented. From there, specific libraries for a language are instantiated such as 'rclpy' for python and 'rclcpp' for C++ which operate on top of the rcl without recreating the work. This allows for adding additional languages to ROS (rclrust, rclnodejs, etc.) with minimal overhead for rewriting core functionality.
 
 #### init
 
 __ROS1__
-
-`rospy.init_node('python_node')`
+```python
+rospy.init_node('python_node')
+```
 
 __ROS2__
-```
+```python
 class MyNode(Node):
 
     def __init__(self):
