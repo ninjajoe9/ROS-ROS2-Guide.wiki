@@ -1,1 +1,42 @@
 # ROS Command Line Interface
+
+The ROS command line interface provides a collection of helpful tools and essential commands to quickly navigate and deply ROS nodes and programs. While many of the utility commands from ROS1 carried over to ROS2, a number were re-classified to accomadte the added functionalities of ROS2 or to conform to a more holistic style.
+
+Below you will find a quick list of identical commands in both ROS1 and ROS2. While the list doesn't provide an exhaustive list of all options commands and arguments, using the help option `-h` in the command line can clear up many questions. Additionally for some specific commands, especially those that are relted to new ROS2 features, I have included more detailed descriptions, linked below.
+
+## Quick List
+
+__ROS CLI Navigation (No Changes to ROS2)__
+
+| ROS1 Command      | ROS2 Command | Discription
+| ---| ---|---|
+| `rosdep` | `rosdep` | download and install ROS dependancies
+| `rospack` | `rospack` | find ROS package|
+| `roscd` | `roscd` | change directory to a ROS package |
+| `rosls` | `rosls` | list contents of a ROS package|
+
+__ROS production tools__
+
+| ROS1 Command      | ROS2 Command | Discription
+| ---| ---|---|
+| `catkin_make` | `colcon build` | build project |
+| `catkin_create_pkg` | | Create Package |
+
+__ROS execution/debugging tools__
+
+| ROS1 Command      | ROS2 Command | Discription
+| ---| ---|---|
+| `roscore` | N/A ([See ROS2 Structure](www.link.com)) | initiate master node |
+| `rosrun <package> <executable>` | `ros2 run <package> <executable> <args>` | run package execution|
+| `rosnode *` | `ros2 node *` | Node viewer and utilities|
+| `rostopic *` | `ros2 topic *` | Topic viewer and utilities|
+| `rossrv *` | `ros2 service *` | Service viewer and utilities|
+| `rosbag *` | `ros2 bag *` | Record and replay utilities|
+| `roslaunch` | `ros2 launch` | Launch a ROS program|
+
+__ROS Utilities__
+
+| ROS1 Command      | ROS2 Command | Discription
+| ---| ---|---|
+|`rqt`|`rqt`|ROS QT utility|
+|`rqt_graph`|`rqt_graph`|ROS Node Graph|
