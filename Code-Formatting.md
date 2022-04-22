@@ -21,7 +21,7 @@ _____
 
 First the code:
 
-__ROS1__
+__ROS1 Node__
 
 
 ```python
@@ -45,7 +45,7 @@ if __name__ == "__main__":
         rate.sleep()
   ```
 
-__ROS2__
+__ROS2 Node__
 
 ```python
 #!/usr/bin/env python3
@@ -134,7 +134,7 @@ __ROS2__
 ```python
 self.create_timer(0.2, self.timer_callback)
 ```
-This is the first part where in this instance we have similar functionality, but we are really doing two different things. In the ROS1 example, we are creating a rate in Hertz (Hz) that we want to use later for some function to use. We then use that rate to constrain the while loop to execute in as close to that time as ROS can manage (while executing all the other items in the loop). Since in this loop it's pretty simple, it has no problem doing this with a high degree of accuracy. In the ROS2 example we are creating a timer that calls another function every time the timer expires. This is conceptually entirely differnt becuase it uses threading and doesn't measure execution time to know when to call the function again. It just calls it, and counts away until it's ready to call it again. (Since we, again, have a simple function, it is complete well within the time frame before the timer counts down again). This is useful becuase we can now have contitionals and logic that dictate what should happen after the timer has elapsed. One final note, the first argument of `create_timer()` is the time period between executions (the reciprocal of the frequency). 1/5hz = 0.2s
+This is the first part where in this instance we have similar functionality, but we are really doing two different things. In the ROS1 example, we are creating a rate in Hertz (Hz) that we want to use later for some function to use. We then use that rate to constrain the while loop to execute in as close to that time as ROS can manage (while executing all the other items in the loop). Since in this loop it's pretty simple, it has no problem doing this with a high degree of accuracy. In the ROS2 example we are creating a timer that calls another function every time the timer expires (in a similar manner to subscriber callbacks, outlined below). This is conceptually entirely differnt becuase it uses threading and doesn't measure execution time to know when to call the function again. It just calls it, and counts away until it's ready to call it again. (Since we, again, have a simple function, it is complete well within the time frame before the timer counts down again). This is useful becuase we can now have contitionals and logic that dictate what should happen after the timer has elapsed. One final note, the first argument of `create_timer()` is the time period between executions (the reciprocal of the frequency). 1/5hz = 0.2s
 
 #### Other ROS2 features
 
@@ -143,12 +143,148 @@ rclpy.spin(node)
 rclpy.shutdown()
 ```
 
-ROS2 Nodes don't communicate though a master node that is always running, so the communication management has to be handled within every node. This also means the node cannot just stop and start again and count on the ROS master node to handle the traffic. This is managed by causing the node to standby or _spin_ as long as the node is required so other nodes can reach it. The shutdown command cleans up all of the background requirements of the node after it is terminated through either the commandline or some process in your packages. 
-
-
+ROS2 Nodes don't communicate though a master node that is always running, so the communication management has to be handled within every node. This also means the node cannot just stop and start again and count on the ROS master node to handle the traffic. This is managed by causing the node to standby or _spin_ as long as the node is required so other nodes can reach it. The shutdown command cleans up all of the background requirements of the node after it is terminated through either the commandline or some process in your packages.
 
 
 ### Topics- Publisher and Subscriber
+
+__ROS1 Publisher__
+```python
+#!/usr/bin/env python3
+
+import rospy
+from std_msgs.msg import String
+
+if __name__ == "__main__":
+
+    rospy.init_node('example_publisher')
+
+    pub = rospy.Publisher("/example_topic", String, queue_size=10)
+    rate = rospy.Rate(1)
+    rospy.loginfo("Example publisher started")
+
+    while not rospy.is_shutdown():
+        msg = String()
+        msg.data = "This is a test message"
+        pub.publish(msg)
+        rate.sleep()
+```
+
+__ROS1 Subscriber__
+```python
+#!/usr/bin/env python3
+
+import rospy
+from std_msgs.msg import String
+
+def callback_recieve_message_data(msg):
+    rospy.loginfo("Message recieved: ")
+    rospy.loginfo(msg)
+
+if __name__ == "__main__":
+    rospy.init_node('example_subscriber')
+
+    sub = rospy.Subscriber("/example_topic", String, callback_recieve_message_data)
+
+    rospy.spin()
+```
+
+__ROS2 Publisher__
+```python
+#!/urs/bin/env python3
+import rclpy
+from rclpy.node import Node
+
+from example_interfaces.msg import String
+
+class ExamplePublisher(Node):
+    def __init__(self):
+        super().__init__("example_publisher")
+
+        self.publisher_ = self.create_publisher(String, "example_topic", 10)
+        self.timer_ = self.create_timer(0.5, self.publish_message)
+        self.get_logger().info("Example publisher started")
+
+    def publish_news(self):
+        msg = String()
+        msg.data = "This is a test message"
+        self.publisher_.publish(msg)
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = RobotNewsStationNode()
+    rclpy.spin(node)
+    rclpy.shutdown()
+
+if __name__ == "__main__":
+    main()
+```
+
+__ROS2 Subscriber__
+```python
+#!/urs/bin/env python3
+import rclpy
+from rclpy.node import Node
+
+from example_interfaces.msg import String
+
+class ExampleSubscriber(Node):
+    def __init__(self):
+        super().__init__("example_subscriber")
+        self.subscriber_ = self.create_subscription(String, "example_topic", self.callback_robot_news, 10)
+        self.get_logger().info("Example subscriber started")
+
+    def callback_robot_news(self, msg):
+        self.get_logger().info("Message Recieved: ")
+        self.get_logger().info(msg.data)
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = SmartphoneNode()
+    rclpy.spin(node)
+    rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()
+```
+Again we have a pair of ROS1 and ROS2 nodes that behave in the exact same way. Aside from the OOP difference already discussed, the structure between the two is more similar so we mainly need to worry about the syntax.
+#### Standard messages
+
+__ROS1__
+```python
+
+```
+
+__ROS2__
+```python
+
+```
+
+#### Publisher object
+
+__ROS1__
+```python
+
+```
+
+__ROS2__
+```python
+
+```
+
+#### Subscriber object
+
+__ROS1__
+```python
+
+```
+
+__ROS2__
+```python
+
+```
 
 ### Services
 
