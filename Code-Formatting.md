@@ -14,7 +14,7 @@ As metioned on the wiki homepage, this guide assumes you have familiarity with O
 
 Some example code manipulating the turtlesim package in an identical manner in both ROS and ROS2 will be posted on the code tab of the git to demonstrate how you might arrange an entire package in ROS2.
 
-
+_____
 ## Python
 
 ### A Basic Node
@@ -58,7 +58,7 @@ class MyNode(Node):
         super().__init__("python_node")
         self.counter_ = 0
         self.get_logger().info("start python node")
-        self.create_timer(0.5, self.timer_callback)
+        self.create_timer(0.2, self.timer_callback)
 
     def timer_callback(self):
         self.counter_ += 1
@@ -75,7 +75,7 @@ if __name__ == "__main__":
     main()
 ```
 
-These two nodes do the exact same thing!...sort of. The key difference you can spot right away is that the ROS2 node uses Object oriented programming. While all objects in python are inherently object anyway, when creating a node in python you must create a subclass for your node that inherets the main 'Node' class functionalities.
+These two nodes do the exact same thing!...sort of. The key difference you can spot right away is that the ROS2 node uses Object oriented programming. While all objects in python are inherently object anyway, and you _can_ write ROS1 nodes with OOP, ROS2 essentially requires it and really makes the code much more modular.
 
 Let's look at some specific lines.
 
@@ -107,8 +107,58 @@ class MyNode(Node):
     def __init__(self):
         super().__init__("python_node")
 ```
+When creating a ROS2 node in python you must create a subclass for your node that inherets the main 'Node' class functionalities.
+
+#### log info
+
+__ROS1__
+```python
+rospy.loginfo("start python node")
+```
+
+__ROS2__
+```python
+self.get_logger().info("start python node")
+```
+
+The main difference in ROS2 is that every console log message is a submethod of the `get_logger()` method and allows you to easily pick between [severity levels](https://docs.ros.org/en/foxy/Concepts/About-Logging.html) (`DEBUG`, `INFO`, `WARN`, `ERROR`, `FATAL`)
+
+#### Timers
+
+__ROS1__
+```python
+rate = rospy.Rate(5)
+```
+
+__ROS2__
+```python
+self.create_timer(0.2, self.timer_callback)
+```
+This is the first part where in this instance we have similar functionality, but we are really doing two different things. In the ROS1 example, we are creating a rate in Hertz (Hz) that we want to use later for some function to use. We then use that rate to constrain the while loop to execute in as close to that time as ROS can manage (while executing all the other items in the loop). Since in this loop it's pretty simple, it has no problem doing this with a high degree of accuracy. In the ROS2 example we are creating a timer that calls another function every time the timer expires. This is conceptually entirely differnt becuase it uses threading and doesn't measure execution time to know when to call the function again. It just calls it, and counts away until it's ready to call it again. (Since we, again, have a simple function, it is complete well within the time frame before the timer counts down again). This is useful becuase we can now have contitionals and logic that dictate what should happen after the timer has elapsed. One final note, the first argument of `create_timer()` is the time period between executions (the reciprocal of the frequency). 1/5hz = 0.2s
+
+#### Other ROS2 features
+
+```python
+rclpy.spin(node)
+rclpy.shutdown()
+```
+
+ROS2 Nodes don't communicate though a master node that is always running, so the communication management has to be handled within every node. This also means the node cannot just stop and start again and count on the ROS master node to handle the traffic. This is managed by causing the node to standby or _spin_ as long as the node is required so other nodes can reach it. The shutdown command cleans up all of the background requirements of the node after it is terminated through either the commandline or some process in your packages. 
 
 
+
+
+### Topics- Publisher and Subscriber
+
+### Services
+
+### Msg and Srv Files
+
+### Parameters
+
+### Launch Files
+
+_____
 
 ## C++
 
