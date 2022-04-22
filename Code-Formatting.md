@@ -10,8 +10,103 @@ If you're looking for a mentor in the art of ROS2, this is not that guide. Howev
 
 __Scope__
 
-As metioned on the wiki homepage, this guide assumes you have familiarity with OOP concepts and a working knowledge of the target language in which you ar programming.
+As metioned on the wiki homepage, this guide assumes you have familiarity with OOP concepts and a working knowledge of the target language in which you ar programming. The format is somewhat of a tutorial starting with the most basic of programs, walking thorugh them line by line, and getting more advanced working through more complicated topics.
 
-##Python
+Some example code manipulating the turtlesim package in an identical manner in both ROS and ROS2 will be posted on the code tab of the git to demonstrate how you might arrange an entire package in ROS2.
 
-##C++
+
+## Python
+
+### A Basic Node
+
+First the code:
+
+__ROS 1__
+
+
+```python
+#!/usr/bin/env python3
+
+import rospy
+
+if __name__ == "__main__":
+    counter = 0
+
+    rospy.init_node('python_node')
+
+    rospy.loginfo("start python node")
+
+
+    rate = rospy.Rate(5)
+
+    while not rospy.is_shutdown():
+        counter += 1
+        rospy.loginfo("Hello " + str(counter))
+        rate.sleep()
+  ```
+
+__ROS 2__
+
+```python
+#!/usr/bin/env python3
+import rclpy
+from rclpy.node import Node
+
+class MyNode(Node):
+
+    def __init__(self):
+        super().__init__("python_node")
+        self.counter_ = 0
+        self.get_logger().info("start python node")
+        self.create_timer(0.5, self.timer_callback)
+
+    def timer_callback(self):
+        self.counter_ += 1
+        self.get_logger().info("Hello " + str(self.counter_))
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = MyNode()
+    rclpy.spin(node)
+    rclpy.shutdown()
+
+if __name__ == "__main__":
+    main()
+```
+
+These two nodes do the exact same thing!...sort of. The key difference you can spot right away is that the ROS2 node uses Object oriented programming. While all objects in python are inherently object anyway, when creating a node in python you must create a subclass for your node that inherets the main 'Node' class functionalities.
+
+Let's look at some specific lines.
+
+### rospy vs. rclpy 
+
+__ROS1__
+
+`import rospy`
+
+__ROS2__
+
+`import rclpy`|
+
+Since ROS2 aims to be language agnostic, all of ROS runs off of the 'ROS client libraries' (or 'rcl', written in C) where core functions are first implemented. From there, specific libraries for a language are instantiated such as 'rclpy' for python and 'rclcpp' for C++ which operate on top of the rcl without recreating the work. This allows for adding additional languages to ROS (rclrust, rclnodejs, etc.) with minimal overhead for rewriting core functionality.
+
+### init
+
+__ROS1__
+
+`rospy.init_node('python_node')`
+
+__ROS2__
+```
+class MyNode(Node):
+
+    def __init__(self):
+        super().__init__("python_node")
+```
+
+
+
+## C++
+
+__IN PROGRESS - COME BACK SOON!__
