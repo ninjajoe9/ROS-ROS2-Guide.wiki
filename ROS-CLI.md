@@ -30,11 +30,14 @@ __ROS execution/debugging tools__
 | ---| ---|---|
 | `roscore` | N/A ([See ROS2 Structure](www.link.com)) | initiate master node |
 | `rosrun <package> <executable>` | `ros2 run <package> <executable> <args>` | run package execution|
-| `rosnode *` | `ros2 node *` | Node viewer and utilities|
-| `rostopic *` | `ros2 topic *` | Topic viewer and utilities|
-| `rossrvice *` | `ros2 service *` | Service viewer and utilities|
-| `rosbag *` | `ros2 bag *` | Record and replay utilities|
+| `rosnode` | `ros2 node` | Node viewer and utilities|
+| `rostopic` | `ros2 topic` | Topic viewer and utilities|
+| `rossrvice` | `ros2 service` | Service viewer and utilities|
+| `rosbag` | `ros2 bag` | Record and replay utilities|
 | `roslaunch` | `ros2 launch` | Launch a ROS program|
+|`rosmsg`| `ros2 interface`| view installed messages/interfaces (msg is a subset of interface in ROS2)|
+|`rosmsg`| `ros2 interface`| view installed messages/interfaces (srv is a subset of interface in ROS2)|
+|`rosparam`|`ros2 param`| view and interact with parameters|
 
 __ROS Utilities__
 

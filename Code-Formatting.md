@@ -470,15 +470,102 @@ def call_add_two_ints_server(self, a, b):
         future.add_done_callback(partial(self.callback_call_add_two_ints, a=a, b=b))
 ```
 
-While a service call can be written in both ROS1 and ROS2 without using object oriented programming, you lose the power of ROS2 to do it without OOP. To avoid recopying the whole script, I've only repeated the esentail parts of the script that allow for generalized callbacks, in particular the `functools` library `partial` method. This is not srtictly ROS related, but there aren't too many other ways around calling mltiple arguments within an argument. Please see the [functools](https://docs.python.org/3/library/functools.html) documentation for more information. To better understand the logic of this script I reccomend tracing it in it's entirity above. 
+While a service call can be written in both ROS1 and ROS2 without using object oriented programming, you lose the power of ROS2 to do it without OOP. To avoid recopying the whole script, I've only repeated the esentail parts of the script that allow for generalized callbacks, in particular the `functools` library `partial` method. This is not srtictly ROS related, but there aren't too many other ways around calling mltiple arguments within an argument. Please see the [functools](https://docs.python.org/3/library/functools.html) documentation for more information. To better understand the logic of this script I reccomend tracing it in it's entirity above.
 
+### Additional Configuration
 
-### Msg and Srv Files
+#### Msg and Srv Files
 
-### Parameters
+There is no change to the way you define messages and services between ROS1 and ROS2. The only difference is how you create a package to contain your messages and the location in your directory structure. (see [ROS2 Features](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS2-Features) for more information on how to do this)
+
+All [primitive data types](https://wiki.ros.org/msg#:~:text=own%20message%20types.-,Built%2Din%20types%3A,-Primitive%20Type) supported in ROS1 are the same as ROS2, however some of the 'standard' data typed are no longer imediatly installed.  
+
+__ROS1 and ROS2 Messages__
+```
+int64 some_data
+bool some_other_data
+stting some_data_name
+
+```
+
+__ROS1 and ROS2 Service__
+```
+int64 some_data_A
+int64 some_data_B
+---
+bool some_result_status
+stting some_result_name
+
+```
+
+#### Parameters
+
+__ROS1 Parameters__
+```python
+param_name = rospy.get_param("/parametername")
+rospy.set_param("/parametername", "value")
+```
+
+__ROS2 Parameters__
+```python
+self.declare_parameter("parametername", "value")
+.
+.
+self.get_parameter("parametername").value
+```
+Parameters work in a similar manner in ROS1 and ROS2, but the syntax is slightly different. In ROS1 you declare a parameter by "getting" the parameter and set a default value with the `set_parameter()` method. in ROS2 you use the `declare_parameter()` method and can set it's value with the second argument. later, when refering to the parameter you can access it with the `get_parameter(*).value` method.
+
 
 ### Launch Files
 
+__ROS1 Launchfile__
+```xml
+<launch>
+
+    <param name="/example_parameter" type="double" value="5.0">
+    <param name="/another_parameter" type="int" value="3">
+
+    <node name="example_node" pkg="my_robot" type="python_node">
+    <node name="publisher_node" pkg="my_robot" type="publisher_example">
+
+</launch>
+```
+
+__ROS2 Launchfile__
+```python
+from launch import LaunchDescription
+from launch_ros.actions import Node
+
+def generate_launch_description():
+    ld = LaunchDescription()
+
+    fruit = ["apple", "banana", "grape", "pear", "pineapple"]
+
+    fruity_nodes = []
+
+    for name in fruit:
+        fruity_nodes.append(Node(
+            package="my_robot",
+            executable="fuit_topic",
+            name= name.lower() + "_fruit_topic",
+            parameters=[{"fruit": name}]
+        ))
+
+    fruit_subscriber_node = Node(
+        package="my_robot",
+        executable="fruit_subscribe"
+    )
+
+    for node in fruity_nodes:
+        ld.add_action(node)
+    ld.add_action(fruit_subscriber_node)
+    return ld
+```
+This is the first section where the two blocks of code dont behave identically. This is becuase ROS1 and ROS2 behave entirely differently in respect to launch files.
+
+ROS1 simply uses XML format to define parameters and nodes and launches them in sequential order as they come up in the list. There is some customization you can perform to make sure your nodes execute in the correct order but there isn't much flexibility. In the example above ROS1 defines two parameters and launches two nodes.
+
+ROS2 on the other hand uses python to script launching nodes. This allows for the full conditional logical (or even object-oriented) flow of anything you could script in python. It would be possible to simply script something that brings up two paramters and launches two nodes using the last block of code `ld.add_action(node)`. However this example shows that you can use loops and arrays to bring up five nodes of the same type, _with_ unique parameters and names, all in a few lines of code. take a moment to examine the code, but the basics to remember if you are just trying to update your ROS1 launch file to ROS2, is importing the aplicable `launch` and `launch_ros` libraries, defining a `generate_launch_description` method, defining a `LaunchDescription()` object, and using the `.add_action()` method to define your nodes. 
 _____
 
 ## C++
