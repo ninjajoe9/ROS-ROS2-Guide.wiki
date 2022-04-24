@@ -294,6 +294,183 @@ _NOTE: Unlike both ROS1 and ROS2 use the `spin()` method to keep a subscriber no
 
 ### Services
 
+__ROS1 Service Server__
+```python
+#!/usr/bin/env python3
+
+import rospy
+from rospy_tutorials.srv import AddTwoInts
+
+def handle_add_two_ints(request):
+    result = request.a + request.b
+    rospy.loginfo(str(request.a) + " + " + str(request.b) + " = " + str(result))
+    return result
+
+if __name__ == "__main__":
+    rospy.init_node("add_two_int_server")
+    service = rospy.Service("/add_two_ints", AddTwoInts, handle_add_two_ints)
+    rospy.loginfo("Add two ints server node started")
+
+    rospy.spin()
+```
+__ROS2 Service Server__
+```python
+#!/urs/bin/env python3
+import rclpy
+from rclpy.node import Node
+
+from example_interfaces.srv import AddTwoInts
+
+class AddTwoIntsServerNode(Node):
+    def __init__(self):
+        super().__init__("add_two_ints_server")
+        self.server_ = self.create_service(AddTwoInts, "add_two_ints", self.callback_add_two_ints)
+        self.get_logger().info("Add two ints server node started")
+
+    def callback_add_two_ints(self, request, response):
+        response.sum = request.a + request.b
+        self.get_logger().info(str(request.a) + " + " + str(request.b) + " = " + str(response.sum))
+        return response
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = AddTwoIntsServerNode()
+    rclpy.spin(node)
+    rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()
+```
+
+__ROS1 Service Client__
+```python
+#!/usr/bin/env python3
+
+import rospy
+from rospy_tutorials.srv import AddTwoInts
+
+if __name__ == "__main__":
+    rospy.init_node("add_two_ints_client")
+
+    rospy.wait_for_service("/add_two_ints")
+
+    try:
+        add_two_ints = rospy.ServiceProxy("/add_two_ints", AddTwoInts)
+        response = add_two_ints(4,5)
+        rospy.loginfo("SUm is " + str(response.sum))
+    except rospy.ServiceException as e:
+        rospy.logwarn("service failed" + str(e))
+```
+__ROS2 Service Client__
+```python
+#!/urs/bin/env python3
+import rclpy
+from rclpy.node import Node
+from functools import partial
+
+from example_interfaces.srv import AddTwoInts
+
+class AddTwoIntsClientNode(Node):
+    def __init__(self):
+        super().__init__("add_two_ints_client")
+        self.call_add_two_ints_server(4, 5)
+
+    def call_add_two_ints_server(self, a, b):
+        client = self.create_client(AddTwoInts, "add_two_ints")
+        while not client.wait_for_service(1.0):
+            self.get_logger().warn("Waiting for server Add Two Ints")
+
+        request = AddTwoInts.Request()
+        request.a = a
+        request.b = b
+
+        future = client.call_async(request)
+        future.add_done_callback(partial(self.callback_call_add_two_ints, a=a, b=b))
+
+    def callback_call_add_two_ints(self, future, a, b):
+        try:
+            response = future.result()
+            self.get_logger().info(str(a) + " + " + str(b) + " = "  + str(response.sum))
+        except Exception as e:
+            self.get_logger().error("Service call failed %r", (e,))
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = AddTwoIntsClientNode()
+    rclpy.spin(node)
+    rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()
+```
+
+#### Service object
+
+__ROS1__
+```python
+service = rospy.Service("/add_two_ints", AddTwoInts, handle_add_two_ints)
+```
+
+__ROS2__
+```python
+self.server_ = self.create_service(AddTwoInts, "add_two_ints", self.callback_add_two_ints)
+```
+
+The biggest thing to worry about for ROS2 (aside from the OOP changes previously mentioned) is the order of the arguments; `<type>,<name>,<callback_function>`. For services, the code is essentially the same.
+
+#### Callback arguments
+
+__ROS1__
+```python
+def handle_add_two_ints(request):
+```
+__ROS2__
+```python
+def callback_add_two_ints(self, request, response):
+```
+in ROS2 you must add the self parameter for OOP, and _both_ the request and response parameters. (OOP considerations)
+
+#### Client object
+
+__ROS1__
+
+```python
+rospy.wait_for_service("/add_two_ints")
+```
+
+__ROS2__
+```python
+client = self.create_client(AddTwoInts, "add_two_ints")
+```
+In ROS1 you don't need a client object. Rather, your 'client' script just needs to wait for the servuce to become active before making a call to the service. In ROS2 you need to deliberately define a client Node.  
+
+#### Calling Service
+
+__ROS1__
+```python
+add_two_ints = rospy.ServiceProxy("/add_two_ints", AddTwoInts)
+```
+
+__ROS2__
+```python
+from functools import partial
+.
+.
+.
+
+def call_add_two_ints_server(self, a, b):
+        .
+        .
+        .
+
+        future = client.call_async(request)
+        future.add_done_callback(partial(self.callback_call_add_two_ints, a=a, b=b))
+```
+
+While a service call can be written in both ROS1 and ROS2 without using object oriented programming, you lose the power of ROS2 to do it without OOP. To avoid recopying the whole script, I've only repeated the esentail parts of the script that allow for generalized callbacks, in particular the `functools` library `partial` method. This is not srtictly ROS related, but there aren't too many other ways around calling mltiple arguments within an argument. Please see the [functools](https://docs.python.org/3/library/functools.html) documentation for more information. To better understand the logic of this script I reccomend tracing it in it's entirity above. 
 
 
 ### Msg and Srv Files

@@ -18,4 +18,10 @@ __catkin vs workspaces and overlays__
 
 ### CMakelist and packages.xml differences
 
-### Remapping vs. Anonymous Nodes 
+### Remapping vs. Anonymous Nodes
+
+## ROS1 Features
+
+### Anonymous Nodes
+
+### rosnode kill \<node-name>
