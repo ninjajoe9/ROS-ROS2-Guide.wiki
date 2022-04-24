@@ -1,6 +1,6 @@
 # ROS Command Line Interface
 
-__TL;DR:__ if the command was `ros***` try `ros2 ***` and it will likely work. If it doesn't read more below.
+__TL;DR: if the command was `ros***`, try `ros2 ***` and it will likely work. If it doesn't read more below.__
 
 The ROS command line interface provides a collection of helpful tools and essential commands to quickly navigate and deply ROS nodes and programs. While many of the utility commands from ROS1 carried over to ROS2, a number were re-classified to accomadte the added functionalities of ROS2 or to conform to a more holistic style.
 
@@ -38,6 +38,9 @@ __ROS execution/debugging tools__
 |`rosmsg`| `ros2 interface`| view installed messages/interfaces (msg is a subset of interface in ROS2)|
 |`rosmsg`| `ros2 interface`| view installed messages/interfaces (srv is a subset of interface in ROS2)|
 |`rosparam`|`ros2 param`| view and interact with parameters|
+|`rosbag`|`ros2 bag`| Data recording and replay utility|
+|`roswtf`|`ros2 wtf`| General connectivity debugging tool|
+
 
 __ROS Utilities__
 
