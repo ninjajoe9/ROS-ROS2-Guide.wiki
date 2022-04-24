@@ -169,26 +169,6 @@ if __name__ == "__main__":
         pub.publish(msg)
         rate.sleep()
 ```
-
-__ROS1 Subscriber__
-```python
-#!/usr/bin/env python3
-
-import rospy
-from std_msgs.msg import String
-
-def callback_recieve_message_data(msg):
-    rospy.loginfo("Message recieved: ")
-    rospy.loginfo(msg)
-
-if __name__ == "__main__":
-    rospy.init_node('example_subscriber')
-
-    sub = rospy.Subscriber("/example_topic", String, callback_recieve_message_data)
-
-    rospy.spin()
-```
-
 __ROS2 Publisher__
 ```python
 #!/urs/bin/env python3
@@ -219,6 +199,25 @@ def main(args=None):
 
 if __name__ == "__main__":
     main()
+```
+
+__ROS1 Subscriber__
+```python
+#!/usr/bin/env python3
+
+import rospy
+from std_msgs.msg import String
+
+def callback_recieve_message_data(msg):
+    rospy.loginfo("Message recieved: ")
+    rospy.loginfo(msg)
+
+if __name__ == "__main__":
+    rospy.init_node('example_subscriber')
+
+    sub = rospy.Subscriber("/example_topic", String, callback_recieve_message_data)
+
+    rospy.spin()
 ```
 
 __ROS2 Subscriber__
@@ -254,39 +253,48 @@ Again we have a pair of ROS1 and ROS2 nodes that behave in the exact same way. A
 
 __ROS1__
 ```python
-
+from std_msgs.msg import String
 ```
 
 __ROS2__
 ```python
-
+from example_interfaces.msg import String
 ```
+These lines are almost the same. The only thing to point out is that ROS1 specificly has a standard messages library where ROS2 doesn't. You are expected to create your own (more on that [below](TODO INSERT ANCHOR LINK HERE)) however the `example_interfaces` library has almost all the standard messages from `std_msg` so it's a small issue.
 
 #### Publisher object
 
 __ROS1__
 ```python
-
+pub = rospy.Publisher("/example_topic", String, queue_size=10)
 ```
 
 __ROS2__
 ```python
-
+self.publisher_ = self.create_publisher(String, "example_topic", 10)
 ```
+
+Key differences for ROS2 here include OOP usage inside a Node class, The order of the arguments is `(<msg_type>,<topic_name>,<queue_size>)`, topic names no longer need to be preceeded by a `/` and the third arg is `queue_size` by default so it doesn't need to be specified.
 
 #### Subscriber object
 
 __ROS1__
 ```python
-
+sub = rospy.Subscriber("/example_topic", String, callback_recieve_message_data)
 ```
 
 __ROS2__
 ```python
-
+self.subscriber_ = self.create_subscription(String, "example_topic", self.callback_robot_news, 10)
 ```
+The differences for the subscriber are similar to the publisher, except now you also need to specify a `queue_size` as the fourth arg.
+
+_NOTE: Unlike both ROS1 and ROS2 use the `spin()` method to keep a subscriber node 'alive' while listening to a topic for messages._
+
 
 ### Services
+
+
 
 ### Msg and Srv Files
 
