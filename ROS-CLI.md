@@ -10,12 +10,12 @@ Below you will find a quick list of identical commands in both ROS1 and ROS2. Wh
 
 __ROS CLI Navigation (No Changes to ROS2)__
 
-| ROS1 Command      | ROS2 Command | Discription
-| ---| ---|---|
-| `rosdep` | `rosdep` | download and install ROS dependancies
-| `rospack` | `rospack` | find ROS package|
-| `roscd` | `roscd` | change directory to a ROS package |
-| `rosls` | `rosls` | list contents of a ROS package|
+| ROS1 Command | Discription
+| ---| ---|
+| `rosdep` | download and install ROS dependancies
+| `rospack`  | find ROS package|
+| `roscd`  | change directory to a ROS package |
+| `rosls`  | list contents of a ROS package|
 
 __ROS production tools__
 
