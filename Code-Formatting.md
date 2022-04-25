@@ -1,5 +1,3 @@
-# Code Formatting
-
 As long-term support ends for ROS1 developers will want to migrate their code from ROS1 to ROS2. This will allow for the best ability to keep pace with ROS development from the community. This section provides a basic understanding of how to take your currently existing ROS packages and migrate them to ROS2 in an effort to minimize the effort of rewriting your code
 
 __The Unfortunate Truth...and some hope__
@@ -565,7 +563,7 @@ This is the first section where the two blocks of code don't behave identically.
 
 ROS1 simply uses XML format to define parameters and nodes and launches them in sequential order as they come up in the list. There is some customization you can perform to make sure your nodes execute in the correct order but there isn't much flexibility. In the example above ROS1 defines two parameters and launches two nodes.
 
-ROS2 on the other hand uses python to script launching nodes. This allows for the full conditional logical (or even object-oriented) flow of anything you could script in python. It would be possible to simply script something that brings up two parameters and launches two nodes using the last block of code `ld.add_action(node)`. However, this example shows that you can use loops and arrays to bring up five nodes of the same type, _with_ unique parameters and names, all in a few lines of code. take a moment to examine the code, but the basics to remember if you are just trying to update your ROS1 launch file to ROS2, is importing the applicable `launch` and `launch_ros` libraries, defining a `generate_launch_description` method, defining a `LaunchDescription()` object, and using the `.add_action()` method to define your nodes. 
+ROS2 on the other hand uses python to script launching nodes. This allows for the full conditional logical (or even object-oriented) flow of anything you could script in python. It would be possible to simply script something that brings up two parameters and launches two nodes using the last block of code `ld.add_action(node)`. However, this example shows that you can use loops and arrays to bring up five nodes of the same type, _with_ unique parameters and names, all in a few lines of code. take a moment to examine the code, but the basics to remember if you are just trying to update your ROS1 launch file to ROS2, is importing the applicable `launch` and `launch_ros` libraries, defining a `generate_launch_description` method, defining a `LaunchDescription()` object, and using the `.add_action()` method to define your nodes.
 _____
 
 ## C++

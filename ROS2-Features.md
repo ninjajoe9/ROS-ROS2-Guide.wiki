@@ -1,5 +1,3 @@
-# ROS2 Features
-
 ## Why ROS2?
 
 ROS1 reaches its End-of-life (EOL) support in May 2025, specifically for ROS Noetic. No 'O' version of ROS1 is in development. ROS Melodic reaches EOL in May 2023. Melodic happened to be the last distribution supporting python2 which reached its EOL at the beginning of 2020. ROS2 has slowly been under development and getting better since 2014. Currently, ROS2 Foxy Fitzroy is the most recent stable release but also reaches its EOL in May 2023.
