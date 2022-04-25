@@ -1,16 +1,16 @@
 # Code Formatting
 
-As long term support ends for ROS1 developers will want to migrate their code from ROS1 to ROS2. This will allow for the best ability to keep pace with ROS development from the community. This section provides a basic understanding of how to take your currently existing ROS packages and migrate them to ROS2 in an effort to minimize the effort of rewriting your code
+As long-term support ends for ROS1 developers will want to migrate their code from ROS1 to ROS2. This will allow for the best ability to keep pace with ROS development from the community. This section provides a basic understanding of how to take your currently existing ROS packages and migrate them to ROS2 in an effort to minimize the effort of rewriting your code
 
 __The Unfortunate Truth...and some hope__
 
-I have good news and bad news. The bad news is that unless your Node acomplishes a very simple task (such as a simple message publisher), no package will be able to fully harness the power of ROS2 without a conceptual rewriting from the ground up, with an aim to incorporate new features. Essentialy, these are not the Nodes you're lookling for. They are brand new nodes entirely. The good news is that if you have a system that runs on ROS1 and you simply want to rewrite your packages so they can smoothly run in ROS2 and interact with other ROS2 packages, (without using something fancy like the ROS1 bridge) ROS2 has all the functionality of ROS1 built in; sometimes it's just implemented in a slight different way.
+I have good news and bad news. The bad news is that unless your Node accomplishes a very simple task (such as a simple message publisher), no package will be able to fully harness the power of ROS2 without a conceptual rewriting from the ground up, with an aim to incorporate new features. Essentially, _these are not the Nodes you're looking for_. They are brand new nodes entirely. The good news is that if you have a system that runs on ROS1 and you simply want to rewrite your packages so they can smoothly run in ROS2 and interact with other ROS2 packages, (without using something fancy like the ROS1 bridge) ROS2 has all the functionality of ROS1 built in; sometimes it's just implemented in a slightly different way.
 
-If you're looking for a mentor in the art of ROS2, this is not that guide. However if your aim is to modify your code minimally and get it running in ROS2? Read on!
+If you're looking for a mentor in the art of ROS2, this is not that guide. However, if your aim is to modify your code minimally and get it running in ROS2? Read on!
 
 __Scope__
 
-As metioned on the wiki homepage, this guide assumes you have familiarity with OOP concepts and a working knowledge of the target language in which you ar programming. The format is somewhat of a tutorial starting with the most basic of programs, walking thorugh them line by line, and getting more advanced working through more complicated topics.
+As mentioned on the wiki homepage, this guide assumes you have familiarity with OOP concepts and a working knowledge of the target language in which you are programming. The format is somewhat of a tutorial starting with the most basic of programs, walking through them line by line, and getting more advanced working through more complicated topics.
 
 Some example code manipulating the turtlesim package in an identical manner in both ROS and ROS2 will be posted on the code tab of the git to demonstrate how you might arrange an entire package in ROS2.
 
@@ -75,7 +75,7 @@ if __name__ == "__main__":
     main()
 ```
 
-These two nodes do the exact same thing!...sort of. The key difference you can spot right away is that the ROS2 node uses Object oriented programming. While all objects in python are inherently object anyway, and you _can_ write ROS1 nodes with OOP, ROS2 essentially requires it and really makes the code much more modular.
+These two nodes do the exact same thing! ...sort of. The key difference you can spot right away is that the ROS2 node uses Object oriented programming. While all objects in python are inherently object anyway, and you _can_ write ROS1 nodes with OOP, ROS2 essentially requires it and really makes the code much more modular.
 
 Let's look at some specific lines.
 
@@ -107,7 +107,7 @@ class MyNode(Node):
     def __init__(self):
         super().__init__("python_node")
 ```
-When creating a ROS2 node in python you must create a subclass for your node that inherets the main 'Node' class functionalities.
+When creating a ROS2 node in python you must create a subclass for your node that inherits the main 'Node' class functionalities.
 
 #### log info
 
@@ -121,7 +121,7 @@ __ROS2__
 self.get_logger().info("start python node")
 ```
 
-The main difference in ROS2 is that every console log message is a submethod of the `get_logger()` method and allows you to easily pick between [severity levels](https://docs.ros.org/en/foxy/Concepts/About-Logging.html) (`DEBUG`, `INFO`, `WARN`, `ERROR`, `FATAL`)
+The main difference in ROS2 is that every console log message is a sub-method of the `get_logger()` method and allows you to easily pick between [severity levels](https://docs.ros.org/en/foxy/Concepts/About-Logging.html) (`DEBUG`, `INFO`, `WARN`, `ERROR`, `FATAL`)
 
 #### Timers
 
@@ -134,7 +134,7 @@ __ROS2__
 ```python
 self.create_timer(0.2, self.timer_callback)
 ```
-This is the first part where in this instance we have similar functionality, but we are really doing two different things. In the ROS1 example, we are creating a rate in Hertz (Hz) that we want to use later for some function to use. We then use that rate to constrain the while loop to execute in as close to that time as ROS can manage (while executing all the other items in the loop). Since in this loop it's pretty simple, it has no problem doing this with a high degree of accuracy. In the ROS2 example we are creating a timer that calls another function every time the timer expires (in a similar manner to subscriber callbacks, outlined below). This is conceptually entirely differnt becuase it uses threading and doesn't measure execution time to know when to call the function again. It just calls it, and counts away until it's ready to call it again. (Since we, again, have a simple function, it is complete well within the time frame before the timer counts down again). This is useful becuase we can now have contitionals and logic that dictate what should happen after the timer has elapsed. One final note, the first argument of `create_timer()` is the time period between executions (the reciprocal of the frequency). 1/5hz = 0.2s
+This is the first part where in this instance we have similar functionality, but we are really doing two different things. In the ROS1 example, we are creating a rate in Hertz (Hz) that we want to use later for some function to use. We then use that rate to constrain the while loop to execute in as close to that time as ROS can manage (while executing all the other items in the loop). Since in this loop it's pretty simple, it has no problem doing this with a high degree of accuracy. In the ROS2 example we are creating a timer that calls another function every time the timer expires (in a similar manner to subscriber callbacks, outlined below). This is conceptually entirely different because it uses threading and doesn't measure execution time to know when to call the function again. It just calls it, and counts away until it's ready to call it again. (Since we, again, have a simple function, it is complete well within the time frame before the timer counts down again). This is useful because we can now have conditionals and logic that dictate what should happen after the timer has elapsed. One final note, the first argument of `create_timer()` is the time period between executions (the reciprocal of the frequency). 1/5hz = 0.2s
 
 #### Other ROS2 features
 
@@ -143,7 +143,7 @@ rclpy.spin(node)
 rclpy.shutdown()
 ```
 
-ROS2 Nodes don't communicate though a master node that is always running, so the communication management has to be handled within every node. This also means the node cannot just stop and start again and count on the ROS master node to handle the traffic. This is managed by causing the node to standby or _spin_ as long as the node is required so other nodes can reach it. The shutdown command cleans up all of the background requirements of the node after it is terminated through either the commandline or some process in your packages.
+ROS2 Nodes don't communicate through a master node that is always running, so the communication management has to be handled within every node. This also means the node cannot just stop and start again and count on the ROS master node to handle the traffic. This is managed by causing the node to standby or _spin_ as long as the node is required so other nodes can reach it. The shutdown command cleans up all of the background requirements of the node after it is terminated through either the command line or some process in your packages.
 
 
 ### Topics- Publisher and Subscriber
@@ -248,7 +248,7 @@ def main(args=None):
 if __name__ == "__main__":
     main()
 ```
-Again we have a pair of ROS1 and ROS2 nodes that behave in the exact same way. Aside from the OOP difference already discussed, the structure between the two is more similar so we mainly need to worry about the syntax.
+Again, we have a pair of ROS1 and ROS2 nodes that behave in the exact same way. Aside from the OOP difference already discussed, the structure between the two is more similar so we mainly need to worry about the syntax.
 #### Standard messages
 
 __ROS1__
@@ -260,7 +260,7 @@ __ROS2__
 ```python
 from example_interfaces.msg import String
 ```
-These lines are almost the same. The only thing to point out is that ROS1 specificly has a standard messages library where ROS2 doesn't. You are expected to create your own (more on that [below](TODO INSERT ANCHOR LINK HERE)) however the `example_interfaces` library has almost all the standard messages from `std_msg` so it's a small issue.
+These lines are almost the same. The only thing to point out is that ROS1 specifically has a standard messages library where ROS2 doesn't. You are expected to create your own (more on that [below](TODO INSERT ANCHOR LINK HERE)) however the `example_interfaces` library has almost all the standard messages from `std_msg` so it's a small issue.
 
 #### Publisher object
 
@@ -431,7 +431,7 @@ __ROS2__
 ```python
 def callback_add_two_ints(self, request, response):
 ```
-in ROS2 you must add the self parameter for OOP, and _both_ the request and response parameters. (OOP considerations)
+in ROS2 you must add the `self` parameter for OOP, and _both_ the request and response parameters. (OOP considerations)
 
 #### Client object
 
@@ -445,7 +445,7 @@ __ROS2__
 ```python
 client = self.create_client(AddTwoInts, "add_two_ints")
 ```
-In ROS1 you don't need a client object. Rather, your 'client' script just needs to wait for the servuce to become active before making a call to the service. In ROS2 you need to deliberately define a client Node.  
+In ROS1 you don't need a client object. Rather, your 'client' script just needs to wait for the service to become active before making a call to the service. In ROS2 you need to deliberately define a client Node.  
 
 #### Calling Service
 
@@ -470,7 +470,7 @@ def call_add_two_ints_server(self, a, b):
         future.add_done_callback(partial(self.callback_call_add_two_ints, a=a, b=b))
 ```
 
-While a service call can be written in both ROS1 and ROS2 without using object oriented programming, you lose the power of ROS2 to do it without OOP. To avoid recopying the whole script, I've only repeated the esentail parts of the script that allow for generalized callbacks, in particular the `functools` library `partial` method. This is not srtictly ROS related, but there aren't too many other ways around calling mltiple arguments within an argument. Please see the [functools](https://docs.python.org/3/library/functools.html) documentation for more information. To better understand the logic of this script I reccomend tracing it in it's entirity above.
+While a service call can be written in both ROS1 and ROS2 without using object oriented programming, you lose the power of ROS2 to do it without OOP. To avoid recopying the whole script, I've only repeated the essential parts of the script that allow for generalized callbacks, in particular the `functools` library `partial` method. This is not strictly ROS related, but there aren't too many other ways around calling multiple arguments within an argument. Please see the [functools](https://docs.python.org/3/library/functools.html) documentation for more information. To better understand the logic of this script I recommend tracing it in it's entirety above.
 
 ### Additional Configuration
 
@@ -478,13 +478,13 @@ While a service call can be written in both ROS1 and ROS2 without using object o
 
 There is no change to the way you define messages and services between ROS1 and ROS2. The only difference is how you create a package to contain your messages and the location in your directory structure. (see [ROS2 Features](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS2-Features) for more information on how to do this)
 
-All [primitive data types](https://wiki.ros.org/msg#:~:text=own%20message%20types.-,Built%2Din%20types%3A,-Primitive%20Type) supported in ROS1 are the same as ROS2, however some of the 'standard' data typed are no longer imediatly installed.  
+All [primitive data types](https://wiki.ros.org/msg#:~:text=own%20message%20types.-,Built%2Din%20types%3A,-Primitive%20Type) supported in ROS1 are the same as ROS2, however some of the 'standard' data typed are no longer immediately installed.  
 
 __ROS1 and ROS2 Messages__
 ```
 int64 some_data
 bool some_other_data
-stting some_data_name
+string some_data_name
 
 ```
 
@@ -494,7 +494,7 @@ int64 some_data_A
 int64 some_data_B
 ---
 bool some_result_status
-stting some_result_name
+string some_result_name
 
 ```
 
@@ -513,7 +513,7 @@ self.declare_parameter("parametername", "value")
 .
 self.get_parameter("parametername").value
 ```
-Parameters work in a similar manner in ROS1 and ROS2, but the syntax is slightly different. In ROS1 you declare a parameter by "getting" the parameter and set a default value with the `set_parameter()` method. in ROS2 you use the `declare_parameter()` method and can set it's value with the second argument. later, when refering to the parameter you can access it with the `get_parameter(*).value` method.
+Parameters work in a similar manner in ROS1 and ROS2, but the syntax is slightly different. In ROS1 you declare a parameter by "getting" the parameter and set a default value with the `set_parameter()` method. in ROS2 you use the `declare_parameter()` method and can set it's value with the second argument. later, when reffering to the parameter you can access it with the `get_parameter(*).value` method.
 
 
 ### Launch Files
@@ -561,11 +561,11 @@ def generate_launch_description():
     ld.add_action(fruit_subscriber_node)
     return ld
 ```
-This is the first section where the two blocks of code dont behave identically. This is becuase ROS1 and ROS2 behave entirely differently in respect to launch files.
+This is the first section where the two blocks of code don't behave identically. This is because ROS1 and ROS2 behave entirely differently in respect to launch files.
 
 ROS1 simply uses XML format to define parameters and nodes and launches them in sequential order as they come up in the list. There is some customization you can perform to make sure your nodes execute in the correct order but there isn't much flexibility. In the example above ROS1 defines two parameters and launches two nodes.
 
-ROS2 on the other hand uses python to script launching nodes. This allows for the full conditional logical (or even object-oriented) flow of anything you could script in python. It would be possible to simply script something that brings up two paramters and launches two nodes using the last block of code `ld.add_action(node)`. However this example shows that you can use loops and arrays to bring up five nodes of the same type, _with_ unique parameters and names, all in a few lines of code. take a moment to examine the code, but the basics to remember if you are just trying to update your ROS1 launch file to ROS2, is importing the aplicable `launch` and `launch_ros` libraries, defining a `generate_launch_description` method, defining a `LaunchDescription()` object, and using the `.add_action()` method to define your nodes. 
+ROS2 on the other hand uses python to script launching nodes. This allows for the full conditional logical (or even object-oriented) flow of anything you could script in python. It would be possible to simply script something that brings up two parameters and launches two nodes using the last block of code `ld.add_action(node)`. However, this example shows that you can use loops and arrays to bring up five nodes of the same type, _with_ unique parameters and names, all in a few lines of code. take a moment to examine the code, but the basics to remember if you are just trying to update your ROS1 launch file to ROS2, is importing the applicable `launch` and `launch_ros` libraries, defining a `generate_launch_description` method, defining a `LaunchDescription()` object, and using the `.add_action()` method to define your nodes. 
 _____
 
 ## C++

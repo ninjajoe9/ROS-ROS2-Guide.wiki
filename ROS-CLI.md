@@ -2,31 +2,31 @@
 
 __TL;DR: if the command was `ros***`, try `ros2 ***` and it will likely work. If it doesn't read more below.__
 
-The ROS command line interface provides a collection of helpful tools and essential commands to quickly navigate and deply ROS nodes and programs. While many of the utility commands from ROS1 carried over to ROS2, a number were re-classified to accomadte the added functionalities of ROS2 or to conform to a more holistic style.
+The ROS command line interface provides a collection of helpful tools and essential commands to quickly navigate and deploy ROS nodes and programs. While many of the utility commands from ROS1 carried over to ROS2, a number were re-classified to accommodate the added functionalities of ROS2 or to conform to a more holistic style.
 
-Below you will find a quick list of identical commands in both ROS1 and ROS2. While not an exhaustive list of all options commands and arguments, using the help option `-h` in the command line can clear up many questions. Additionally for some specific commands, especially those that are relted to new ROS2 features, I have included more detailed descriptions, linked below.
+Below you will find a quick list of identical commands in both ROS1 and ROS2. While not an exhaustive list of all options commands and arguments, using the help option `-h` in the command line can clear up many questions. Additionally for some specific commands, especially those that are related to new ROS2 features, I have included more detailed descriptions, linked below.
 
 ## Quick List
 
 __ROS CLI Navigation (No Changes to ROS2)__
 
-| ROS1 Command | Discription
+| ROS1 Command | Description
 | ---| ---|
-| `rosdep` | download and install ROS dependancies
+| `rosdep` | download and install ROS dependencies
 | `rospack`  | find ROS package|
 | `roscd`  | change directory to a ROS package |
 | `rosls`  | list contents of a ROS package|
 
 __ROS production tools__
 
-| ROS1 Command | ROS2 Command | Discription
+| ROS1 Command | ROS2 Command | Description
 | ---| ---|---|
 | `catkin_make` | `colcon build` | [Create Workspace/Build project](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS-CLI#create-workspace) |
 | `catkin_create_pkg` | `ros2 pkg create` | [Create Package](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS-CLI#create-package) |
 
 __ROS execution/debugging tools__
 
-| ROS1 Command      | ROS2 Command | Discription
+| ROS1 Command      | ROS2 Command | Description
 | ---| ---|---|
 | `roscore` | N/A ([See ROS2 Structure](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS2-Features#no-roscore)) | initiate master node |
 | `rosrun <package> <executable>` | `ros2 run <package> <executable> <args>` | [run package execution](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS-CLI#ros2-run)|
@@ -44,7 +44,7 @@ __ROS execution/debugging tools__
 
 __ROS Utilities__
 
-| ROS1 Command      | ROS2 Command | Discription
+| ROS1 Command      | ROS2 Command | Description
 | ---| ---|---|
 |`rqt`|`rqt`|ROS QT utility|
 |`rqt_graph`|`rqt_graph`|ROS Node Graph
@@ -57,11 +57,11 @@ Below are listed some specifics for some of these commands that have nuanced opt
 
 ### Create workspace
 
-`colcon` is new to ROS2 and made to specifically differentiate from `catkin` in ROS1 (and `rosbuild` in older versions). While it functions the same there are many new options to expideze buildtime. Use the -h option to see a detailed description, but two paticularly useful options are `--packages-select` to just rebuild a specific packakea you have been working on instead of all packages, and `--symlink-install` which, when creating python packages, allows continuous development, skipping the build step inbetween iterations of your code.
+`colcon` is new to ROS2 and made to specifically differentiate from `catkin` in ROS1 (and `rosbuild` in older versions). While it functions the same, there are many new options to expedite build time. Use the -h option to see a detailed description, but two particularly useful options are `--packages-select` to just rebuild a specific package you have been working on instead of all packages, and `--symlink-install` which, when creating python packages, allows continuous development, skipping the build step in between iterations of your code.
 
 ### Create package
 
-Since ROS2 is language agnostic you need to specifiy the build type to tell they system to build you a package specific to the language.
+Since ROS2 is language agnostic you need to specify the build type to tell they system to build you a package specific to the language.
 
 Example:
 
