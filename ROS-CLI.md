@@ -22,15 +22,15 @@ __ROS production tools__
 | ROS1 Command | ROS2 Command | Discription
 | ---| ---|---|
 | `catkin_make` | `colcon build` | [Create Workspace/Build project](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS-CLI#create-workspace) |
-| `catkin_create_pkg` | 'ros2 pkg create' | Create Package |
+| `catkin_create_pkg` | `ros2 pkg create` | [Create Package](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS-CLI#create-package) |
 
 __ROS execution/debugging tools__
 
 | ROS1 Command      | ROS2 Command | Discription
 | ---| ---|---|
 | `roscore` | N/A ([See ROS2 Structure](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS2-Features#no-roscore)) | initiate master node |
-| `rosrun <package> <executable>` | `ros2 run <package> <executable> <args>` | run package execution|
-| `rosnode` | `ros2 node` | Node viewer and utilities|
+| `rosrun <package> <executable>` | `ros2 run <package> <executable> <args>` | [run package execution](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS-CLI#ros2-run)|
+| `rosnode` | `ros2 node` | [Node](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS-CLI#node-commands) viewer and utilities|
 | `rostopic` | `ros2 topic` | Topic viewer and utilities|
 | `rossrvice` | `ros2 service` | Service viewer and utilities|
 | `rosbag` | `ros2 bag` | Record and replay utilities|
@@ -57,6 +57,8 @@ Below are listed some specifics for some of these commands that have nuanced opt
 
 ### Create workspace
 
+`colcon` is new to ROS2 and made to specifically differentiate from `catkin` in ROS1 (and `rosbuild` in older versions). While it functions the same there are many new options to expideze buildtime. Use the -h option to see a detailed description, but two paticularly useful options are `--packages-select` to just rebuild a specific packakea you have been working on instead of all packages, and `--symlink-install` which, when creating python packages, allows continuous development, skipping the build step inbetween iterations of your code.
+
 ### Create package
 
 Since ROS2 is language agnostic you need to specifiy the build type to tell they system to build you a package specific to the language.
@@ -69,8 +71,10 @@ this would be different for C++ and any other language you wish to use.
 
 see [ROS2 Build System](https://docs.ros.org/en/foxy/Concepts/About-Build-System.html) for more information
 
-### rosrun
+### ros2 run
 
-remapping syntax
+ROS2 allows for a variety of renaming/remapping options at runtime. See [Remapping vs. Anonymous Nodes](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS2-Features#remapping-vs-anonymous-nodes) for more info. some of the more useful options include `--ros-args` further allowing for `-r __node:=<new_node_name>` to rename a node, `-r <topic_or_service_name>:=<new_topic_or_service_name>` to rename a topic, and `-p <parameter_name>:=<parameter_value>` to set parameter values something other than the default.
 
 ### Node commands
+
+While most options from ROS1 commands exist in the ROS2 version, Node options are limited to `info` and `list`. Most of the other functions can be emulated in some other command but one that is noticeably missing is `kill`. (see [zombie rant](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS2-Features#rosnode-kill-node-name) for more gripes about this missing feature)
