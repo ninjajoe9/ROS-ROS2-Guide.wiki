@@ -18,8 +18,8 @@ ROS releases pair with Ubuntu Distributions intentionally and release a stable v
 
 |ROS1 Distro | EOL | ROS2 Distro | EOL | Ubuntu Distro| EOL |
 |---|---|---|---|---|---|
-|Kinetic |April 2021|Crystal|December 2019|16.04|April 2021||
-|Melodic|May 2023|Dashing|May 2021|18.04| April 2028|
+|~~Kinetic~~ |April 2021|~~Crystal~~|December 2019|~~16.04~~|April 2021||
+|Melodic|May 2023|~~Dashing~~|May 2021|18.04| April 2028|
 |Noetic|May 2025|Foxy|May 2023|20.04|April 2030|
 
 for more information about [ROS1 Distributions](http://wiki.ros.org/Distributions) and [ROS2 Distributions](https://docs.ros.org/en/rolling/Releases.html), visit docs.ros.org and wiki.ros.org
