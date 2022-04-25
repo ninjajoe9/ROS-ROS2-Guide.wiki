@@ -36,7 +36,7 @@ For more information on the [ROS1 Bridge](https://index.ros.org/p/ros1_bridge/) 
 
 #### Tips for running and sourcing ROS1 and ROS2 workspaces simultaniously in Linux
 
-The `.bashrc` file in the home directory is commonly sighted as the easist way to source your workspaces in many ROS1 and ROS2 tutorials. The easiest way I have found to keep them straight when developing in parallel, is simply to create multiple files names `.bashrc_ros1`, `.bashrc_ros2` etc. simply put the apropriate main distribution and `setup.bash` source commands at the end of the `.bashrc` file, rename and save them sepoerately. Then you just need to append with the correct extension for the desired distro.
+The `.bashrc` file in the home directory is commonly sighted as the easist way to source your workspaces in many ROS1 and ROS2 tutorials. The easiest way I have found to keep them straight when developing in parallel, is simply to create multiple files names `.bashrc_ros1`, `.bashrc_ros2` etc. simply put the apropriate main distribution and `setup.bash` source commands at the end of the `.bashrc` file, rename and save them sepoerately. Then you just need to append with the correct extension for the desired distro. Note: this can be done for multiple distros of ROS1 and ROS2 and a variety of workspaces in both versions. Just ensure you have a unique naming scheme to differentiate between them.
 
 ## ROS2 Specific changes
 
@@ -47,38 +47,94 @@ This guide isn't intended to teach you all of ROS2 or ROS1, just serve as a guid
 ROS2 has no `MasterNode` and therefore no need for a roscore to manage inter Node communication. This also means there is no parameter server. All nodes handle their own TPC/UDP based messaging though interprocess communication or socket communication. The advantage is that communication can happen truly independantly and there is no single point of failure in the system. The disadvantage is more overhead is generally required to run the same system, although techniques of minimizing this are also getting better.
 
 ### File system changes
-__catkin vs workspaces and overlays__
+ROS1 and ROS2 hold the locations of different program types in the file structure differently. This is partially becuase of how catkin and colcon build the packages, but also becuase of ROS2 aim to become language agnostic. required Below are the file trees of a ROS1 workspace as opposed to a ROS2 workspace.
 
+__ROS1 Package File tree__
 ```
-EXAMPLE FOR LATER -- NOT ACTUALY ANYTHING TO DO WITH ROS!!
-.
-├── _config.yml
-├── _drafts
-│   ├── begin-with-the-crazy-ideas.textile
-│   └── on-simplicity-in-technology.markdown
-├── _includes
-│   ├── footer.html
-│   └── header.html
-├── _layouts
-│   ├── default.html
-│   └── post.html
-├── _posts
-│   ├── 2007-10-29-why-every-programmer-should-play-nethack.textile
-│   └── 2009-04-26-barcamp-boston-4-roundup.textile
-├── _data
-│   └── members.yml
-├── _site
-└── index.html
+~/catkin_ws
+├── build
+├── devel
+└── source
+    ├── CMakeLists.txt
+    ├── robot_bringup
+    │   ├── CMakeLists.txt
+    │   ├── launch
+    │   │   └─ my_robot.launch
+    │   └── package.xml
+    ├── robot_msg
+    │   ├── CMakeLists.txt
+    │   ├── msg
+    │   │   └─ Status.msg
+    │   ├── package.xml
+    │   └── srv
+    │        └─ DoTask.srv
+    └── robot_packages
+        ├── CMakeLists.txt
+        ├── include
+        ├── package.xml
+        ├── scripts
+        │   ├─ package1.py
+        │   ├─ package2.py
+        │   └─ package3.py
+        └── src
+             ├─ Node1.cpp
+             └─ Node2.cpp
 ```
+Things to note in this version are that Python and C++ files are stored in the same package but under two directories `scripts` and `src` respectivly. (As usual, this isn't an exhaustive file tree but I did want to present a numebr of common number of source directories such as launch files and message types)
+
+__ROS2 Package File tree__
+```
+~/Ros2_ws
+├── build
+├── installed
+├── log
+└── source
+    ├── robot_bringup
+    │   ├── CMakeLists.txt
+    │   ├── launch
+    │   │   └─ my_robot.launch
+    │   └── package.xml
+    ├── robot_interfaces
+    │   ├── CMakeLists.txt
+    │   ├── msg
+    │   │   └─ Status.msg
+    │   ├── package.xml
+    │   └── srv
+    │        └─ DoTask.srv
+    ├── robot_cpp_pkgs
+    │   ├── build
+    │   ├── CMakeLists.txt
+    │   ├── include
+    │   ├── install
+    │   ├── log
+    │   ├── package.xml
+    │   └── src
+    │        ├─ Node1.cpp
+    │        └─ Node2.cpp
+    └── robot_python_pkgs
+        ├── my_py_pkg
+        │   ├─ package1.py
+        │   ├─ package2.py
+        │   └─ package3.py
+        ├── package.xml
+        ├── resource
+        ├── setup.cfg
+        ├── setup.py
+        └── test
+```
+Three main things to notice in the difference between ROS1 and ROS2. First, The Launch file tree and the interfaces file tree are internally the same. Second, C++ and Python packages are abstracted one level up and are on the same level as a whole package system unto themselves. Finally, the internal structure of the C++ and Python packages are significantlyt different. This is beacuse you're able to build piecewise as you work and do not need to rebuild an entire workspace to continue development.
+
+Since C++ and python are the two predominat ROS languages, ROS1 took the compiled nature of C++ and interpreted nature of Python and built the structure acordingly so they could execute together. ROS2 changed the architecture of ROS so everything is underpinned by a unified ROS client library, (rcl)  written in C that everything is then built on, putting both languages (and any additional languages that follow) on equal footing. These additional languages would exist along side C++ and Python and their internal structre would depend exclusivly on the method in which that language is compiled.  
 
 
+### Remapping
 
-### CMakelist and packages.xml differences
-
-### Remapping vs. Anonymous Nodes
+ROS2 employes a renaming/remapping scheme to allow multiple instantiations of a package running simultaniously. See [Anonymous Nodes](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS2-Features#anonymous-nodes) below for the ROS1 functional equivelent. See [ros2 run](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS-CLI#ros2-run) to view syntax of how to rename/remap.
 
 
-## ROS1 Features
+## ROS1 Specific Features (that you may miss)
+
+Why does this section come after ROS2 features? This article is mainly about what you can expect out of ROS2, but I wanted to ensure I created a place to discover why the thing you are trying to do isn't working becuase _'surely the ROS2 developers would have included this feature if i could only find it'_. Unfortuneatly I have found that is not always the case. This list, again, is non-exhaustie, but will be updated to add things I miss from ROS1 as I find them. If you DO know of a way to implement these things please leave a note in the issues and I will gladly retract any of these paragraphs.
 
 ### Anonymous Nodes
 
