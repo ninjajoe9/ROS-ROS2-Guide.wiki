@@ -28,7 +28,7 @@ __ROS execution/debugging tools__
 
 | ROS1 Command      | ROS2 Command | Discription
 | ---| ---|---|
-| `roscore` | N/A ([See ROS2 Structure](www.link.com)) | initiate master node |
+| `roscore` | N/A ([See ROS2 Structure](https://github.com/ninjajoe9/ROS-ROS2-Guide/wiki/ROS2-Features#no-roscore)) | initiate master node |
 | `rosrun <package> <executable>` | `ros2 run <package> <executable> <args>` | run package execution|
 | `rosnode` | `ros2 node` | Node viewer and utilities|
 | `rostopic` | `ros2 topic` | Topic viewer and utilities|
