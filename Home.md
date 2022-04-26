@@ -1,4 +1,4 @@
-# Welcome to the ROS -> ROS2-Guide wiki!
+# Welcome to the ROS -> ROS2 Guide wiki!
 
 ## Purpose
 
