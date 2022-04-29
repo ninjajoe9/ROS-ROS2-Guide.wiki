@@ -183,7 +183,7 @@ class ExamplePublisher(Node):
         self.timer_ = self.create_timer(0.5, self.publish_message)
         self.get_logger().info("Example publisher started")
 
-    def publish_news(self):
+    def publish_message(self):
         msg = String()
         msg.data = "This is a test message"
         self.publisher_.publish(msg)
@@ -191,7 +191,7 @@ class ExamplePublisher(Node):
 
 def main(args=None):
     rclpy.init(args=args)
-    node = RobotNewsStationNode()
+    node = ExamplePublisher()
     rclpy.spin(node)
     rclpy.shutdown()
 
@@ -229,16 +229,16 @@ from example_interfaces.msg import String
 class ExampleSubscriber(Node):
     def __init__(self):
         super().__init__("example_subscriber")
-        self.subscriber_ = self.create_subscription(String, "example_topic", self.callback_robot_news, 10)
+        self.subscriber_ = self.create_subscription(String, "example_topic", self.callback_robot_info, 10)
         self.get_logger().info("Example subscriber started")
 
-    def callback_robot_news(self, msg):
+    def callback_robot_info(self, msg):
         self.get_logger().info("Message Recieved: ")
         self.get_logger().info(msg.data)
 
 def main(args=None):
     rclpy.init(args=args)
-    node = SmartphoneNode()
+    node = ExampleSubscriber()
     rclpy.spin(node)
     rclpy.shutdown()
 
@@ -283,7 +283,7 @@ sub = rospy.Subscriber("/example_topic", String, callback_recieve_message_data)
 
 __ROS2__
 ```python
-self.subscriber_ = self.create_subscription(String, "example_topic", self.callback_robot_news, 10)
+self.subscriber_ = self.create_subscription(String, "example_topic", self.callback_robot_info, 10)
 ```
 The differences for the subscriber are similar to the publisher, except now you also need to specify a `queue_size` as the fourth arg.
 
@@ -559,11 +559,11 @@ def generate_launch_description():
     ld.add_action(fruit_subscriber_node)
     return ld
 ```
-This is the first section where the two blocks of code don't behave identically. This is because ROS1 and ROS2 behave entirely differently in respect to launch files.
+This is the first section where the two blocks of code don't behave identically. While you can use the same format of Launch files in ROS1 and ROS2, ROS2 also allows for python files to be used as launch files to harness the full power of function methods in programatically calling your Nodes.
 
 ROS1 simply uses XML format to define parameters and nodes and launches them in sequential order as they come up in the list. There is some customization you can perform to make sure your nodes execute in the correct order but there isn't much flexibility. In the example above ROS1 defines two parameters and launches two nodes.
 
-ROS2 on the other hand uses python to script launching nodes. This allows for the full conditional logical (or even object-oriented) flow of anything you could script in python. It would be possible to simply script something that brings up two parameters and launches two nodes using the last block of code `ld.add_action(node)`. However, this example shows that you can use loops and arrays to bring up five nodes of the same type, _with_ unique parameters and names, all in a few lines of code. take a moment to examine the code, but the basics to remember if you are just trying to update your ROS1 launch file to ROS2, is importing the applicable `launch` and `launch_ros` libraries, defining a `generate_launch_description` method, defining a `LaunchDescription()` object, and using the `.add_action()` method to define your nodes.
+ROS2 on the other hand can use python to script launching nodes. This allows for the full conditional logical (or even object-oriented) flow of anything you could script in python. It would be possible to simply script something that brings up two parameters and launches two nodes using the last block of code `ld.add_action(node)`. However, this example shows that you can use loops and arrays to bring up five nodes of the same type, _with_ unique parameters and names, all in a few lines of code. take a moment to examine the code, but the basics to remember if you are just trying to update your ROS1 launch file to ROS2, is importing the applicable `launch` and `launch_ros` libraries, defining a `generate_launch_description` method, defining a `LaunchDescription()` object, and using the `.add_action()` method to define your nodes.
 _____
 
 ## C++

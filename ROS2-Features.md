@@ -52,7 +52,7 @@ __ROS1 Package File tree__
 ~/catkin_ws
 ├── build
 ├── devel
-└── source
+└── src
     ├── CMakeLists.txt
     ├── robot_bringup
     │   ├── CMakeLists.txt
@@ -86,7 +86,7 @@ __ROS2 Package File tree__
 ├── build
 ├── installed
 ├── log
-└── source
+└── src
     ├── robot_bringup
     │   ├── CMakeLists.txt
     │   ├── launch
